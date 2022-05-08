@@ -1,5 +1,5 @@
 Welcome to the `plutarch-quickcheck` wiki!
 
-= Articles
+# Articles
 
 * Testing without tears: good practices and tips
