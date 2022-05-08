@@ -29,7 +29,7 @@ Thus, you should avoid using either of these functions whenever possible. There 
 1. When you know that the predicate is very likely to succeed; or
 2. When you need to use a smart constructor, and can provide the variety of input required, but don't want to use something like `fromJust`.
 
-Additionally, for certain common types, you can use a modifier instead of these functions; in those cases, such issues are handled for you.
+Additionally, for certain common types, you can use a [modifier](https://github.com/Liqwid-Labs/plutarch-quickcheck/wiki/Testing-without-tears:-good-practices-and-tips#use-modifiers) instead of these functions; in those cases, such issues are handled for you.
 
 ## Use modifiers
 
