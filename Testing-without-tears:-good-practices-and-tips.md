@@ -186,3 +186,42 @@ genByteString = fromList <$> arbitrary
 shrinkByteString :: ByteString -> [ByteString]
 shrinkByteString = fmap fromList . shrink . toList
 ```
+
+## Pre-emptively solve encoding problems
+
+When using `tasty-quickcheck`, especially in a Nix shell, you can run into encoding issues, which will cause your tests to fail. To avoid this, you want to define your `main` as follows:
+
+```haskell
+import GHC.IO.Encoding (setLocaleEncoding, utf8)
+import Test.Tasty (defaultMain, testGroup)
+
+main :: IO ()
+main = do
+    setLocaleEncoding utf8
+    defaultMain . testGroup "My tests" $ [ 
+        -- tests go here
+        ]
+```
+
+This will ensure that, whatever the settings, such issues do not arise.
+
+## Define good `ghc-options` for testing
+
+To get maximum performance out of your property tests, you want the following settings in the `ghc-options` for your tests:
+
+```
+ghc-options: -O2 -threaded -rtsopts -with-rtsopts=-N
+```
+
+This ensures that the property tests will run in parallel, and use as much parallelism as possible. We recommend putting this in a `common` stanza, which you then `import` into every `test-suite` stanza to avoid having to repeat yourself.
+
+## Ensure that you get good test output
+
+By default, `cabal new-test` produces minimal output: on success, you will not see anything other than the tests having all passed. Furthermore, colourized output will not be used at all. Usually, we want to have as much feedback as possible: even on success, you want to know how many tests were run for each property, what the distribution of cases is for conditional properties, and how long it took. Furthermore, you want progress indication even if all your tests pass.
+
+To ensure this, you want to set the tests to run in direct mode. This can be done in one of two ways:
+
+* Set `test-show-details: direct` in your `cabal.project` file (recommended); or
+* Pass `--test-show-details=direct` to `cabal new-test`.
+
+We recommend the first as it means you never have to remember to do this from that point onward. The only time when you _don't_ want direct mode is possibly in unattended cases (such as CI) to reduce the amount of IO being performed; in that case, it's easier to request `--test-show-detail=failures` directly.
