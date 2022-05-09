@@ -39,7 +39,7 @@ QuickCheck has an entire [module](https://hackage.haskell.org/package/QuickCheck
 * `NonEmptyList`, `SortedList` and `InfiniteList` for lists; and
 * `ASCIIString`, `UnicodeString` and `PrintableString` for `String`s.
 
-Other packages (including [`plutarch-quickcheck`](https://github.com/Liqwid-Labs/plutarch-quickcheck/blob/main/src/Test/Tasty/Plutarch/Instances.hs#L93) may also define their own. These allow you more control over your generators with minimal fuss, while avoiding any issues with `suchThat` and `suchThatMap`. This is _particularly_ important for shrinkers, as getting this right can be a bit tedious.
+Other packages (including [`plutarch-quickcheck`](https://github.com/Liqwid-Labs/plutarch-quickcheck/blob/main/src/Test/Tasty/Plutarch/Instances.hs#L93)) may also define their own. These allow you more control over your generators with minimal fuss, while avoiding any issues with `suchThat` and `suchThatMap`. This is _particularly_ important for shrinkers, as getting this right can be a bit tedious.
 
 Using a modifier to generate a value can be done in several ways:
 
