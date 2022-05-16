@@ -225,3 +225,7 @@ To ensure this, you want to set the tests to run in direct mode. This can be don
 * Pass `--test-show-details=direct` to `cabal new-test`.
 
 We recommend the first as it means you never have to remember to do this from that point onward. The only time when you _don't_ want direct mode is possibly in unattended cases (such as CI) to reduce the amount of IO being performed; in that case, it's easier to request `--test-show-detail=failures` directly.
+
+## Use `tasty-expected-failure` to mark tests that should fail
+
+Sometimes, it can be useful to mark tests as expected failures: usually, this is for in-progress work for test-driven development. This is done with [`tasty-expected-failure`](https://hackage.haskell.org/package/tasty-expected-failure-0.12.3/docs/Test-Tasty-ExpectedFailure.html).
